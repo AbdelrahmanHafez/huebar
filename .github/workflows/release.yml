@@ -20,7 +20,7 @@ permissions:
 
 jobs:
   build-and-release:
-    runs-on: macos-15
+    runs-on: macos-26
     steps:
       - name: Debounce
         run: sleep 120
@@ -65,6 +65,9 @@ jobs:
         run: |
           echo "Release skipped because tag '${{ steps.calc-version.outputs.tag }}' already exists."
           echo "No build, packaging, or release steps were executed."
+
+      - name: Show Swift version
+        run: swift --version
 
       - name: Build
         if: steps.calc-version.outputs.skip == 'no'
@@ -119,7 +122,7 @@ jobs:
 
       - name: Release
         if: steps.calc-version.outputs.skip == 'no'
-        uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60
         with:
           tag_name: ${{ steps.calc-version.outputs.tag }}
           name: ${{ steps.calc-version.outputs.tag }}
